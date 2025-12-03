@@ -1,0 +1,14 @@
+<h1><%= pig.name %></h1>
+
+<p>Age: <%= pig.age %></p>
+<p>Color: <%= pig.color %></p>
+
+<img src="<%= pig.image %>" width="200" />
+
+<a href="/pigs/<%= pig._id %>/edit">Edit</a>
+
+<form action="/pigs/<%= pig._id %>?_method=DELETE" method="POST">
+  <button type="submit">Delete</button>
+</form>
+
+<a href="/pigs">Back to all pigs</a>

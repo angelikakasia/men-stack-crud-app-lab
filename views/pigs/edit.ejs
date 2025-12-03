@@ -1,0 +1,10 @@
+<h1>Edit <%= pig.name %></h1>
+
+<form action="/pigs/<%= pig._id %>?_method=PUT" method="POST">
+  Name: <input name="name" value="<%= pig.name %>" /><br>
+  Age: <input name="age" value="<%= pig.age %>" /><br>
+  Color: <input name="color" value="<%= pig.color %>" /><br>
+  Image URL: <input name="image" value="<%= pig.image %>" /><br>
+
+  <button type="submit">Update Pig</button>
+</form>

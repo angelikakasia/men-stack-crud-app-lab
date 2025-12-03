@@ -1,0 +1,13 @@
+<h1>All Guinea Pigs</h1>
+
+<ul>
+  <% pigs.forEach(pig => { %>
+    <li>
+      <a href="/pigs/<%= pig._id %>">
+        <%= pig.name %>
+      </a>
+    </li>
+  <% }) %>
+</ul>
+
+<a href="/pigs/new">Add Guinea Pig</a>
