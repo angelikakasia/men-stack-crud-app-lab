@@ -17,6 +17,9 @@ mongoose.connect(process.env.MONGODB_URI)
 
 console.log("MONGODB_URI:", process.env.MONGODB_URI);
 
+app.get('/', (req, res) => {
+  res.render("home");
+});
 
 // Test route
 app.get("/test", (req, res) => {

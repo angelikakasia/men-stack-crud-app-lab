@@ -1,13 +1,83 @@
-<h1>All Guinea Pigs</h1>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Guinea Pigs</title>
+  <style>
+    body {
+      background-color: pink;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 40px;
+    }
 
-<ul>
-  <% pigs.forEach(pig => { %>
-    <li>
-      <a href="/pigs/<%= pig._id %>">
-        <%= pig.name %>
-      </a>
-    </li>
-  <% }) %>
-</ul>
+    h1 {
+      font-size: 3rem;
+      color: white;
+      text-shadow: 3px 3px #ff4fa3;
+      text-align: center;
+      margin-bottom: 40px;
+    }
 
-<a href="/pigs/new">Add Guinea Pig</a>
+    ul {
+      list-style-type: none;
+      padding: 0;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    li {
+      margin: 10px 0;
+      background: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    li a {
+      text-decoration: none;
+      color: #d81b60;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    a.add-link {
+      display: block;
+      width: 200px;
+      margin: 50px auto;
+      background: white;
+      color: #880e4f;
+      text-align: center;
+      padding: 10px;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.2s;
+    }
+
+    a.add-link:hover {
+      transform: scale(1.1);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>All Guinea Pigs</h1>
+
+  <ul>
+    <% pigs.forEach(pig => { %>
+      <li>
+        <a href="/pigs/<%= pig._id %>">
+          <%= pig.name %>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+
+  <a class="add-link" href="/pigs/new">Add Guinea Pig 🐹</a>
+
+</body>
+</html>

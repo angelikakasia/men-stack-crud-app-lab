@@ -1,10 +1,100 @@
-<h1>Edit <%= pig.name %></h1>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit <%= pig.name %></title>
+  <style>
+    body {
+      background-color: pink;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
 
-<form action="/pigs/<%= pig._id %>?_method=PUT" method="POST">
-  Name: <input name="name" value="<%= pig.name %>" /><br>
-  Age: <input name="age" value="<%= pig.age %>" /><br>
-  Color: <input name="color" value="<%= pig.color %>" /><br>
-  Image URL: <input name="image" value="<%= pig.image %>" /><br>
+    .container {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 400px;
+    }
 
-  <button type="submit">Update Pig</button>
-</form>
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #d81b60;
+      text-shadow: 2px 2px #ff8abf;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #880e4f;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #d81b60;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      background-color: #d81b60;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #ad1457;
+      transform: scale(1.05);
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 15px;
+      text-align: center;
+      color: #880e4f;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Edit <%= pig.name %></h1>
+
+    <form action="/pigs/<%= pig._id %>?_method=PUT" method="POST">
+
+      <label>Name:</label>
+      <input name="name" value="<%= pig.name %>" required />
+
+      <label>Age:</label>
+      <input name="age" type="number" min="0" value="<%= pig.age %>" required />
+
+      <label>Color:</label>
+      <input name="color" value="<%= pig.color %>" required />
+
+      <label>Image URL:</label>
+      <input name="image" value="<%= pig.image %>" required />
+
+      <button type="submit">Update Pig</button>
+    </form>
+
+    <a class="back-link" href="/pigs/<%= pig._id %>">← Back to Pig</a>
+  </div>
+
+</body>
+</html>
