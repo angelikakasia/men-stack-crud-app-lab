@@ -12,8 +12,9 @@ app.set("view engine", "ejs");
 
 // Database connect
 mongoose.connect(process.env.MONGODB_URI)
+  /* just the error pint msgs
   .then(() => console.log("MongoDB connected"))
-  .catch(err => console.log(err));
+  .catch(err => console.log(err)); */
 
 console.log("MONGODB_URI:", process.env.MONGODB_URI);
 
